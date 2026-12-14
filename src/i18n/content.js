@@ -257,6 +257,7 @@ export const content = {
       items: [
         {
           category: 'web',
+          hidden: true,
           year: '2026',
           tag: 'Web App',
           title: 'Herecheck — University Management',
@@ -266,6 +267,7 @@ export const content = {
         },
         {
           category: 'web',
+          hidden: true,
           year: '2026',
           tag: 'E-commerce',
           title: 'AlphaOmega — Premium Store',
@@ -548,6 +550,7 @@ export const content = {
       items: [
         {
           category: 'web',
+          hidden: true,
           year: '2026',
           tag: 'Application web',
           title: 'Herecheck — Gestion universitaire',
@@ -557,6 +560,7 @@ export const content = {
         },
         {
           category: 'web',
+          hidden: true,
           year: '2026',
           tag: 'E-commerce',
           title: 'AlphaOmega — Boutique premium',

@@ -8,7 +8,7 @@ import Expertise from './components/Expertise.jsx'
 import Experience from './components/Experience.jsx'
 import Education from './components/Education.jsx'
 import Certifications from './components/Certifications.jsx'
-import Work from './components/Work.jsx'
+// import Work from './components/Work.jsx' // hidden for now — re-enable when ready
 import Banner from './components/Banner.jsx'
 import Footer from './components/Footer.jsx'
 import { useLang } from './i18n/LanguageContext.jsx'
@@ -35,7 +35,7 @@ export default function App() {
         <Experience />
         <Education />
         <Certifications />
-        <Work />
+        {/* <Work /> hidden for now — re-enable when ready */}
         <Banner />
       </main>
       <Footer />
