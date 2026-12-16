@@ -78,6 +78,14 @@ async function main() {
   await writeFile(path.join(dist, 'sitemap.xml'), sitemap())
   await writeFile(path.join(dist, 'robots.txt'), robots)
   console.log('  ✓ dist/index.html (redirection), sitemap.xml, robots.txt')
+
+  // Canonical, hreflang, og:image, sitemap et robots dérivent tous de SITE_URL.
+  // Si on laisse le domaine par défaut, ces URLs désignent une adresse morte :
+  // les partages n'affichent plus d'aperçu. On le rappelle à chaque build.
+  if (SITE_URL === 'https://dawenskythermildort.com') {
+    console.warn('\n  ⚠ SITE_URL pointe encore sur le domaine par défaut, qui ne résout pas (NXDOMAIN).')
+    console.warn('    → remplacez-le dans src/seo/site.js par l’URL réelle avant de partager le site.')
+  }
   console.log(`\n  Domaine utilisé : ${SITE_URL}  →  src/seo/site.js`)
 }
 

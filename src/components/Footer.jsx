@@ -5,7 +5,7 @@ import Reveal from './Reveal.jsx'
 
 export default function Footer() {
   const { t, setLang, hrefFor, other } = useLang()
-  const year = new Date().getFullYear()
+  const year = __BUILD_YEAR__
 
   const mailto = `mailto:${profile.email}`
   const socials = [
@@ -19,7 +19,7 @@ export default function Footer() {
       {/* big CTA */}
       <div className="container-page py-24 sm:py-32">
         <Reveal>
-          <p className="text-[0.7rem] font-semibold uppercase tracking-label text-white/50">
+          <p className="text-[0.75rem] font-semibold uppercase tracking-label text-white/50">
             {t.footerCta.kicker}
           </p>
           <h2 className="mt-6 font-display text-[15vw] leading-[0.95] text-paper sm:text-7xl lg:text-8xl">
@@ -48,10 +48,10 @@ export default function Footer() {
           {/* direct line */}
           <div className="mt-12 flex flex-col gap-6 border-t border-white/10 pt-8 sm:flex-row sm:gap-16">
             <div>
-              <p className="text-[0.7rem] font-semibold uppercase tracking-label text-white/40">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-label text-white/55">
                 {t.footerCta.directLabel}
               </p>
-              <a href={mailto} className="mt-3 block font-display text-2xl text-paper sm:text-3xl">
+              <a href={mailto} className="mt-3 block break-all font-display text-xl text-paper sm:text-3xl">
                 <span className="link-underline">{profile.email}</span>
               </a>
               <a
@@ -85,7 +85,7 @@ export default function Footer() {
                 href={s.href}
                 target={s.href.startsWith('mailto') ? undefined : '_blank'}
                 rel="noopener noreferrer"
-                className="text-white/60 transition-colors hover:text-paper"
+                className="py-1 text-white/60 transition-colors hover:text-paper"
               >
                 {s.label}
               </a>
@@ -99,11 +99,11 @@ export default function Footer() {
                 setLang(other[0])
               }}
               aria-label={t.nav.langSwitch}
-              className="cursor-pointer text-white/60 transition-colors hover:text-paper"
+              className="cursor-pointer py-1 text-white/60 transition-colors hover:text-paper"
             >
               {other[0].toUpperCase()}
             </a>
-            <a href="#top" className="flex items-center gap-1.5 text-white/60 transition-colors hover:text-paper">
+            <a href="#top" className="flex items-center gap-1.5 py-1 text-white/60 transition-colors hover:text-paper">
               {t.footer.backToTop}
               <ArrowUp size={14} />
             </a>

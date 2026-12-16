@@ -3,6 +3,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import Reveal from './Reveal.jsx'
 import ProjectModal from './ProjectModal.jsx'
+import Logo from './Logo.jsx'
+import { profile } from '../i18n/content.js'
 
 export default function Work() {
   const { t } = useLang()
@@ -29,7 +31,7 @@ export default function Work() {
             <Reveal>
               <p className="eyebrow text-ink">{group.title}</p>
             </Reveal>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-5 grid gap-4 sm:grid-cols-2 ${group.items.length > 2 ? 'lg:grid-cols-3' : ''}`}>
               {group.items.map((p, i) => (
                 <Reveal key={p.title} delay={(i % 3) * 0.06}>
                   <button
@@ -43,8 +45,25 @@ export default function Work() {
                       <span>{p.ready ? p.year : t.work.soon}</span>
                     </div>
                     <h3 className="mt-6 font-display text-2xl text-ink sm:text-3xl">{p.title}</h3>
-                    <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{p.desc}</p>
-                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">
+                    <div className="flex-1">
+                      <p className="mt-3 text-[15px] leading-relaxed text-muted">{p.desc}</p>
+                      {p.coauthor && (
+                        <p className="mt-3 text-[0.8125rem] text-muted">
+                          {t.work.withLabel} {p.coauthor}
+                        </p>
+                      )}
+                    </div>
+                    {p.stack?.length > 0 && (
+                      <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+                        {p.stack.map((tool) => (
+                          <li key={tool} className="flex items-center gap-1.5">
+                            <Logo logo={profile.toolLogos[tool]} />
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-ink">
                       <span className="link-underline">{t.work.viewLabel}</span>
                       <ArrowUpRight
                         size={16}

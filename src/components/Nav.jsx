@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X, Mail } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { profile } from '../i18n/content.js'
@@ -7,27 +7,31 @@ import { LOCALES } from '../seo/site.js'
 // Les langues vivent maintenant sur des URLs distinctes (/en/ et /fr/) : le
 // sélecteur doit donc être fait de vrais liens, pour que les robots suivent le
 // chemin d'une version à l'autre. Le onClick ne sert qu'à conserver l'ancre en
-// cours pour le visiteur.
+// cours pour le visiteur. La langue active reste un lien (crawlable) mais
+// porte aria-current="page" et ne se comporte plus comme un bouton.
 function LangLinks({ linkClass }) {
   const { lang, setLang, hrefFor, t } = useLang()
   return (
     <>
-      {LOCALES.map((l) => (
-        <a
-          key={l}
-          href={hrefFor(l)}
-          hrefLang={l}
-          onClick={(e) => {
-            e.preventDefault()
-            setLang(l)
-          }}
-          aria-current={l === lang ? 'true' : undefined}
-          aria-label={l === lang ? undefined : t.nav.langSwitch}
-          className={linkClass(l === lang)}
-        >
-          {l.toUpperCase()}
-        </a>
-      ))}
+      {LOCALES.map((l) => {
+        const active = l === lang
+        return (
+          <a
+            key={l}
+            href={hrefFor(l)}
+            hrefLang={l}
+            onClick={(e) => {
+              e.preventDefault()
+              setLang(l)
+            }}
+            aria-current={active ? 'page' : undefined}
+            aria-label={active ? undefined : t.nav.langSwitch}
+            className={linkClass(active)}
+          >
+            {l.toUpperCase()}
+          </a>
+        )
+      })}
     </>
   )
 }
@@ -36,6 +40,10 @@ export default function Nav() {
   const { t } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+
+  const toggleRef = useRef(null)
+  const menuRef = useRef(null)
+  const wasOpen = useRef(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -50,6 +58,35 @@ export default function Nav() {
       document.body.style.overflow = ''
     }
   }, [open])
+
+  // Le focus entre dans le menu à l'ouverture et revient sur le bouton à la
+  // fermeture : sans ça, un utilisateur au clavier reste derrière un panneau
+  // dont le scroll de la page est verrouillé.
+  useEffect(() => {
+    if (open) menuRef.current?.querySelector('a')?.focus()
+    else if (wasOpen.current) toggleRef.current?.focus()
+    wasOpen.current = open
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Sur desktop le menu est masqué en CSS : il ne doit pas rester ouvert
+  // (et bloquer le scroll) après un redimensionnement.
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = (e) => {
+      if (e.matches) setOpen(false)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   const close = () => setOpen(false)
 
@@ -88,8 +125,8 @@ export default function Nav() {
           >
             <LangLinks
               linkClass={(active) =>
-                `cursor-pointer rounded-full px-2.5 py-0.5 transition-colors ${
-                  active ? 'bg-ink text-paper' : 'text-muted hover:text-ink'
+                `rounded-full px-2.5 py-0.5 transition-colors ${
+                  active ? 'cursor-default bg-ink text-paper' : 'cursor-pointer text-muted hover:text-ink'
                 }`
               }
             />
@@ -98,18 +135,20 @@ export default function Nav() {
           <a
             href={`mailto:${profile.email}`}
             data-cursor="link"
-            className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper shadow-sm transition-colors hover:bg-dark lg:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper shadow-sm transition-colors hover:bg-dark xl:inline-flex"
           >
             <Mail size={15} />
             {t.nav.cta}
           </a>
 
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink lg:hidden"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-ink lg:hidden"
             aria-label={open ? t.nav.menuClose : t.nav.menuOpen}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -117,7 +156,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div className="border-t border-line bg-paper lg:hidden">
+        <div id="mobile-menu" ref={menuRef} className="border-t border-line bg-paper lg:hidden">
           <ul className="container-page flex flex-col py-3">
             {t.nav.links.map((link) => (
               <li key={link.id}>
@@ -135,7 +174,11 @@ export default function Nav() {
               role="group"
               aria-label={t.nav.langLabel}
             >
-              <LangLinks linkClass={(active) => `cursor-pointer ${active ? 'text-ink' : 'text-muted'}`} />
+              <LangLinks
+                linkClass={(active) =>
+                  `py-1.5 ${active ? 'cursor-default text-ink' : 'cursor-pointer text-muted'}`
+                }
+              />
             </li>
             {/* un <ul> n'accepte que des <li> comme enfants directs */}
             <li className="mt-4">

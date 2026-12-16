@@ -8,7 +8,7 @@ export default {
         paper: '#FFFFFF',
         canvas: '#F8F8F8', // tertiary — page background
         ink: '#222222', // primary text
-        muted: '#7B7B7B', // secondary text
+        muted: '#6A6A6A', // secondary text — 5.1:1 on canvas, WCAG AA at 15px
         line: '#E4E4E4', // hairline
         dark: '#1A1A1A', // dark surfaces (banner/footer)
         spark: '#10B981', // small accent dot

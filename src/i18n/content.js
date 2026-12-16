@@ -15,21 +15,32 @@ export const profile = {
   photo: '/profile.jpg',
   photoWebp: '/profile.webp',
   logo: '/logo.png',
+  // Logos des outils cités dans work.items[].stack (clé = nom tel qu'affiché).
+  toolLogos: {
+    R: { src: '/logos/r.svg', width: 724, height: 561 },
+    Shiny: { src: '/logos/shiny.png', width: 67, height: 67 },
+    Leaflet: { src: '/logos/leaflet.svg', width: 24, height: 24 },
+  },
+  // Logos des employeurs cités dans experience.items[].org (clé = org tel qu'affiché).
+  orgLogos: {
+    'Digicel Group': { src: '/logos/digicel.svg', width: 46, height: 14, wordmark: true },
+    'Ministère des Affaires Étrangères': { src: '/logos/maec.png', width: 64, height: 64 },
+  },
 }
 
 export const content = {
   en: {
     seo: {
-      title: 'Dawensky Thermildort — Business Risk & Data Analyst',
+      title: 'Dawensky Thermildort · Business Risk & Data Analyst',
       description:
-        'Business Risk & Data Analyst at Digicel Group. Revenue assurance, fraud investigation, Power BI dashboards and SQL automation — plus custom web development.',
-      ogTitle: 'Dawensky Thermildort — Business Risk & Data Analyst',
+        'Business Risk & Data Analyst at Digicel Group. Revenue assurance, fraud investigation, Power BI dashboards and SQL automation, plus custom web development.',
+      ogTitle: 'Dawensky Thermildort · Business Risk & Data Analyst',
       ogDescription:
-        'Turning data and risk into clear business decisions — revenue assurance, fraud investigation, BI dashboards and web development.',
+        'Turning data and risk into clear business decisions: revenue assurance, fraud investigation, BI dashboards and web development.',
       ogImageAlt: 'Dawensky Thermildort, Business Risk & Data Analyst',
       jobTitle: 'Business Risk & Data Analyst',
       author: 'Dawensky Thermildort',
-      // Prolonge le <h1> visible ("Hello") pour les moteurs et lecteurs d'écran.
+      // Le <h1> visible porte le nom ; ce champ donne le rôle qui le complète.
       h1: 'Dawensky Thermildort, Business Risk & Data Analyst',
     },
 
@@ -39,6 +50,7 @@ export const content = {
         { id: 'expertise', label: 'Expertise' },
         { id: 'experience', label: 'Experience' },
         { id: 'certifications', label: 'Certifications' },
+        { id: 'work', label: 'Work' },
       ],
       cta: 'Send email',
       menuOpen: 'Open menu',
@@ -54,8 +66,10 @@ export const content = {
         { value: 5, suffix: '', label: 'Years in data & tech' },
         { value: 6, suffix: '', label: 'Certifications earned' },
       ],
-      hello: 'Hello',
-      subtitle: '— It’s Dawensky Thermildort, a risk & data analyst',
+      promise: 'I protect revenue from fraud and leakage, vet launches for risk, and build dashboards and automation that keep it in check.',
+      subtitle: 'Business Risk & Data Analyst',
+      workCta: 'See my work',
+      contactCta: 'Get in touch',
       scroll: 'Scroll down',
       photoAlt: 'Portrait of Dawensky Thermildort',
     },
@@ -107,7 +121,7 @@ export const content = {
           no: '01',
           image: '/services/risk.svg',
           name: 'Business Risk Analysis',
-          desc: 'Identify, measure and mitigate the risks that threaten revenue and compliance — with clear reporting leaders can act on.',
+          desc: 'Identify, measure and mitigate the risks that threaten revenue and compliance, with clear reporting leaders can act on.',
         },
         {
           no: '02',
@@ -119,7 +133,7 @@ export const content = {
           no: '03',
           image: '/services/web.svg',
           name: 'Website Creation',
-          desc: 'Fast, modern, conversion-focused websites — like this one — designed and built to make your work look as good as it is.',
+          desc: 'Fast, modern, conversion-focused websites, like this one, designed and built to make your work look as good as it is.',
         },
       ],
     },
@@ -131,7 +145,7 @@ export const content = {
       groups: [
         { name: 'Risk & Compliance', desc: 'Protecting revenue and keeping operations compliant.', items: ['Revenue assurance', 'Financial fraud investigation', 'Mobile money (MonCash)', 'Telecom fraud', 'Reconciliation', 'UAT', 'Product validation', 'Compliance'] },
         { name: 'Business Intelligence', desc: 'Turning raw data into clear, decision-ready dashboards.', items: ['Power BI', 'Excel dashboards', 'KPI tracking', 'Data visualization', 'Reporting'] },
-        { name: 'Data & Databases', desc: 'Cleaning, modeling and querying data at scale.', items: ['Data cleansing', 'PL/SQL', 'Python (Pandas)', 'Oracle', 'MySQL', 'SQL Server', 'Data modeling'] },
+        { name: 'Data & Databases', desc: 'Cleaning, modeling and querying data at scale.', items: ['Data cleansing', 'R', 'PL/SQL', 'Python (Pandas)', 'Oracle', 'MySQL', 'SQL Server', 'Data modeling'] },
         { name: 'AI & LLMs', desc: 'Putting large language models and generative AI to practical use.', items: ['Large Language Models', 'Generative AI', 'Prompt engineering', 'Microsoft Copilot', 'Machine learning', 'Responsible AI'] },
         { name: 'Cloud', desc: 'Running and shipping data and apps in the cloud.', items: ['Microsoft Azure', 'Azure Databricks', 'Azure AI', 'Cloud databases', 'Deployment (Vercel)'] },
         { name: 'Web Development', desc: 'Building fast, modern apps and sites end to end.', items: ['React', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'PHP', 'Responsive design'] },
@@ -147,7 +161,7 @@ export const content = {
         {
           org: 'Digicel Group',
           role: 'Senior Business Risk Analyst',
-          period: 'Apr 2026 — Present',
+          period: 'Apr 2026 – Present',
           location: 'Port-au-Prince',
           bullets: [
             'Act as the final gatekeeper for direct revenue operations, auditing the billing lifecycle end to end across local and international voice, SMS and data to guarantee accuracy and prevent revenue leakage.',
@@ -164,7 +178,7 @@ export const content = {
         {
           org: 'Digicel Group',
           role: 'Business Risk Analyst',
-          period: 'Dec 2022 — Apr 2026',
+          period: 'Dec 2022 – Apr 2026',
           location: 'Ouest, Haiti',
           bullets: [
             'Designed dashboards (Power BI, Excel) for strategic risk and revenue monitoring.',
@@ -178,7 +192,7 @@ export const content = {
         {
           org: 'Ministère des Affaires Étrangères',
           role: 'Database Designer',
-          period: 'Sep — Nov 2021',
+          period: 'Sep – Nov 2021',
           location: 'Haiti',
           bullets: [
             'Collaborated with senior designers to design, implement and maintain databases.',
@@ -188,7 +202,7 @@ export const content = {
         {
           org: 'CECACHE',
           role: 'Data Entry Specialist',
-          period: 'Jan — Mar 2021',
+          period: 'Jan – Mar 2021',
           location: 'Haiti',
           bullets: [
             'Entered large volumes of paper data into Excel with high accuracy.',
@@ -205,23 +219,23 @@ export const content = {
       items: [
         {
           school: 'UNITECH | Banque de la République d’Haïti',
-          degree: 'DESS — Database Administration',
+          degree: 'DESS in Database Administration',
           detail: 'Data Modeling, Warehousing & Database Administration',
-          period: '2024 — 2025',
+          period: '2024 – Present',
           status: 'In progress',
         },
         {
           school: 'Université de Technologie d’Haïti',
           degree: 'B.Sc. Computer Science',
-          detail: 'Valedictorian — graduated top of class',
-          period: '2016 — 2020',
+          detail: 'Valedictorian, graduated top of class',
+          period: '2016 – 2020',
           highlight: true,
         },
         {
           school: 'Caribbean English School',
           degree: 'Second Language Learning',
           detail: 'English',
-          period: '2021 — 2022',
+          period: '2021 – 2022',
         },
       ],
     },
@@ -246,22 +260,44 @@ export const content = {
     work: {
       label: 'Selected work',
       heading: 'Recent projects',
-      intro: 'A selection spanning web creation, analytics and risk. Click a project to see more.',
+      intro: 'A selection of analytics and risk work. Click a project to see more.',
       soon: 'In progress',
       visitLabel: 'Visit site',
       viewLabel: 'View project',
+      withLabel: 'With',
       closeLabel: 'Close',
       soonGallery: 'Screenshots coming soon.',
       screenshot: 'screenshot',
+      highlights: 'Highlights',
+      stackLabel: 'Technologies',
       groups: { web: 'Web', data: 'Data & Analytics' },
       items: [
+        {
+          category: 'data',
+          year: '2026',
+          tag: 'Geospatial Risk',
+          title: 'Spatial ESG: Malaria & Agricultural Credit Risk',
+          desc: 'Explores whether malaria prevalence and low agricultural productivity overlap in Cameroon, and frames malaria as a credit risk for development banks.',
+          points: [
+            'Maps malaria prevalence (MAP) against vegetation health (MODIS NDVI) across Cameroon, cell by cell.',
+            'Scores each cell with a composite ESG risk index (0 to 1) and a malaria weighting the user can change.',
+            'Measures the share of land at high or critical risk, so a lender can size the exposure.',
+          ],
+          coauthor: 'Ismael Louis',
+          credit:
+            'Team project with Ismael Louis for a DESS course (July 2026). The application, the risk index and the map shown here are my contribution.',
+          stack: ['R', 'Shiny', 'Leaflet'],
+          url: 'https://dawensky.shinyapps.io/spatial-esg-cameroun/',
+          images: [{ src: '/projects/spatial-esg-1.jpg', webp: '/projects/spatial-esg-1.webp', width: 1200, height: 840 }],
+          ready: true,
+        },
         {
           category: 'web',
           hidden: true,
           year: '2026',
           tag: 'Web App',
-          title: 'Herecheck — University Management',
-          desc: 'An academic management & attendance platform for a Haitian university — track student attendance and assiduity rates, and manage students, professors, courses, grades and reports.',
+          title: 'Herecheck: University Management',
+          desc: 'An academic management & attendance platform for a Haitian university: track student attendance and assiduity rates, and manage students, professors, courses, grades and reports.',
           images: [{ src: '/projects/herecheck-1.jpg', webp: '/projects/herecheck-1.webp', width: 1200, height: 676 }],
           ready: true,
         },
@@ -270,8 +306,8 @@ export const content = {
           hidden: true,
           year: '2026',
           tag: 'E-commerce',
-          title: 'AlphaOmega — Premium Store',
-          desc: 'A bold e-commerce storefront for a premium fashion collective — catalog, product pages and direct WhatsApp ordering, with a modern conversion-focused design.',
+          title: 'AlphaOmega: Premium Store',
+          desc: 'A bold e-commerce storefront for a premium fashion collective: catalog, product pages and direct WhatsApp ordering, with a modern conversion-focused design.',
           url: 'https://alphaomegashopllc.com/',
           images: [
             { src: '/projects/alphaomega-1.jpg', webp: '/projects/alphaomega-1.webp', width: 1100, height: 688 },
@@ -289,13 +325,13 @@ export const content = {
     banner: {
       kicker: 'Website creation',
       heading: 'Need a website that turns visitors into clients?',
-      text: 'This very site is the proof — let’s build yours.',
+      text: 'This very site is the proof. Let’s build yours.',
       cta: 'Start your website',
-      emailSubject: 'Website project — from your portfolio',
+      emailSubject: 'Website project, from your portfolio',
     },
 
     footerCta: {
-      kicker: "Let's connect",
+      kicker: 'Let’s connect',
       heading: ['Got a project?', 'Let’s bring it to life.'],
       emailCta: 'Email me',
       whatsappCta: 'WhatsApp',
@@ -313,17 +349,17 @@ export const content = {
 
   fr: {
     seo: {
-      title: 'Dawensky Thermildort — Analyste risque & data',
+      title: 'Dawensky Thermildort · Business Risk & Data Analyst',
       description:
-        'Analyste risque & data chez Digicel Group. Revenue assurance, investigation de fraude, tableaux de bord Power BI et automatisation SQL — et création de sites web.',
-      ogTitle: 'Dawensky Thermildort — Analyste risque & data',
+        'Business Risk & Data Analyst chez Digicel Group. Revenue assurance, investigation de fraude, tableaux de bord Power BI, automatisation SQL et création de sites web.',
+      ogTitle: 'Dawensky Thermildort · Business Risk & Data Analyst',
       ogDescription:
-        'Transformer les données et le risque en décisions claires — revenue assurance, investigation de fraude, tableaux de bord BI et développement web.',
-      ogImageAlt: 'Dawensky Thermildort, analyste risque & data',
-      jobTitle: 'Analyste risque & data',
+        'Transformer les données et le risque en décisions claires : revenue assurance, investigation de fraude, tableaux de bord BI et développement web.',
+      ogImageAlt: 'Dawensky Thermildort, Business Risk & Data Analyst',
+      jobTitle: 'Business Risk & Data Analyst',
       author: 'Dawensky Thermildort',
-      // Prolonge le <h1> visible ("Bonjour") pour les moteurs et lecteurs d'écran.
-      h1: 'Dawensky Thermildort, analyste risque & data',
+      // Le <h1> visible porte le nom ; ce champ donne le rôle qui le complète.
+      h1: 'Dawensky Thermildort, Business Risk & Data Analyst',
     },
 
     nav: {
@@ -332,6 +368,7 @@ export const content = {
         { id: 'expertise', label: 'Expertise' },
         { id: 'experience', label: 'Expérience' },
         { id: 'certifications', label: 'Certifications' },
+        { id: 'work', label: 'Projets' },
       ],
       cta: 'Envoyer un email',
       menuOpen: 'Ouvrir le menu',
@@ -342,13 +379,15 @@ export const content = {
     },
 
     hero: {
-      role: 'Analyste risque & data',
+      role: 'Business Risk & Data Analyst',
       stats: [
         { value: 5, suffix: '', label: 'Ans en data & tech' },
         { value: 6, suffix: '', label: 'Certifications obtenues' },
       ],
-      hello: 'Bonjour',
-      subtitle: '— Dawensky Thermildort, analyste risque & data',
+      promise: 'Je protège les revenus des fuites et de la fraude, évalue les risques avant chaque lancement, et construis le suivi et l’automatisation qui les sécurisent.',
+      subtitle: 'Business Risk & Data Analyst',
+      workCta: 'Voir mes projets',
+      contactCta: 'Me contacter',
       scroll: 'Défiler',
       photoAlt: 'Portrait de Dawensky Thermildort',
     },
@@ -357,7 +396,7 @@ export const content = {
       label: 'À propos',
       heading: 'Le concret avant tout.',
       intro:
-        'Je suis analyste des risques et des données. Je protège les revenus et je construis les outils qui les gardent en sécurité. Je travaille au plus près des opérations, je repère là où l’argent s’échappe en silence, et je corrige avant que ça ne devienne une vraie perte. Ce qui m’intéresse, c’est le concret. Une solution ne compte que lorsqu’elle est en production, fiable, et qu’elle change vraiment quelque chose.',
+        'Je suis Business Risk & Data Analyst. Je protège les revenus et je construis les outils qui les gardent en sécurité. Je travaille au plus près des opérations, je repère là où l’argent s’échappe en silence, et je corrige avant que ça ne devienne une vraie perte. Ce qui m’intéresse, c’est le concret. Une solution ne compte que lorsqu’elle est en production, fiable, et qu’elle change vraiment quelque chose.',
       values: [
         {
           title: 'Une vraie base technique',
@@ -377,7 +416,7 @@ export const content = {
         },
       ],
       highlights: [
-        { k: 'valedictorian', label: 'Lauréat de promotion', detail: 'Sciences informatiques, UNITECH' },
+        { k: 'valedictorian', label: 'Major de promotion', detail: 'Sciences informatiques, UNITECH' },
         { k: 'dess', label: 'DESS en cours', detail: 'Administration de bases de données' },
         { k: 'detail', label: 'Sens du détail', detail: 'Qualité fiable et constante' },
       ],
@@ -400,7 +439,7 @@ export const content = {
           no: '01',
           image: '/services/risk.svg',
           name: 'Analyse des risques',
-          desc: 'Identifier, mesurer et atténuer les risques qui menacent le chiffre d’affaires et la conformité — avec des rapports clairs et exploitables.',
+          desc: 'Identifier, mesurer et atténuer les risques qui menacent le chiffre d’affaires et la conformité, avec des rapports clairs et exploitables.',
         },
         {
           no: '02',
@@ -412,7 +451,7 @@ export const content = {
           no: '03',
           image: '/services/web.svg',
           name: 'Création de sites web',
-          desc: 'Des sites modernes, rapides et orientés conversion — comme celui-ci — conçus pour mettre votre travail en valeur.',
+          desc: 'Des sites modernes, rapides et orientés conversion, comme celui-ci, conçus pour mettre votre travail en valeur.',
         },
       ],
     },
@@ -424,7 +463,7 @@ export const content = {
       groups: [
         { name: 'Risque & conformité', desc: 'Protéger les revenus et garder des opérations conformes.', items: ['Assurance revenus', 'Enquête de fraude financière', 'Mobile money (MonCash)', 'Fraude télécom', 'Rapprochements', 'UAT', 'Validation produit', 'Conformité'] },
         { name: 'Business Intelligence', desc: 'Transformer la donnée brute en tableaux de bord prêts à décider.', items: ['Power BI', 'Tableaux de bord Excel', 'Suivi des KPI', 'Visualisation', 'Reporting'] },
-        { name: 'Données & bases de données', desc: 'Nettoyer, modéliser et interroger la donnée à grande échelle.', items: ['Nettoyage de données', 'PL/SQL', 'Python (Pandas)', 'Oracle', 'MySQL', 'SQL Server', 'Modélisation de données'] },
+        { name: 'Données & bases de données', desc: 'Nettoyer, modéliser et interroger la donnée à grande échelle.', items: ['Nettoyage de données', 'R', 'PL/SQL', 'Python (Pandas)', 'Oracle', 'MySQL', 'SQL Server', 'Modélisation de données'] },
         { name: 'IA & LLM', desc: 'Mettre les grands modèles de langage et l’IA générative au service du concret.', items: ['Grands modèles de langage', 'IA générative', 'Prompt engineering', 'Microsoft Copilot', 'Machine learning', 'IA responsable'] },
         { name: 'Cloud', desc: 'Exécuter et déployer données et applications dans le cloud.', items: ['Microsoft Azure', 'Azure Databricks', 'Azure AI', 'Bases de données cloud', 'Déploiement (Vercel)'] },
         { name: 'Développement web', desc: 'Construire des applications et sites modernes, de bout en bout.', items: ['React', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'PHP', 'Design responsive'] },
@@ -439,8 +478,8 @@ export const content = {
       items: [
         {
           org: 'Digicel Group',
-          role: 'Analyste senior des risques',
-          period: 'Avr. 2026 — Présent',
+          role: 'Senior Business Risk Analyst',
+          period: 'Avr. 2026 – Présent',
           location: 'Port-au-Prince',
           bullets: [
             'Agir comme dernier rempart des opérations à revenu direct, en auditant tout le cycle de facturation, de la voix locale et internationale au SMS et à la data, pour garantir l’exactitude et éviter les pertes de revenus.',
@@ -456,8 +495,8 @@ export const content = {
         },
         {
           org: 'Digicel Group',
-          role: 'Analyste des risques',
-          period: 'Déc. 2022 — Avr. 2026',
+          role: 'Business Risk Analyst',
+          period: 'Déc. 2022 – Avr. 2026',
           location: 'Ouest, Haïti',
           bullets: [
             'Concevoir des tableaux de bord (Power BI, Excel) pour le suivi stratégique des risques et des revenus.',
@@ -471,7 +510,7 @@ export const content = {
         {
           org: 'Ministère des Affaires Étrangères',
           role: 'Concepteur de bases de données',
-          period: 'Sept. — Nov. 2021',
+          period: 'Sept. – Nov. 2021',
           location: 'Haïti',
           bullets: [
             'Collaboration avec des concepteurs seniors pour concevoir, déployer et maintenir des bases de données.',
@@ -481,7 +520,7 @@ export const content = {
         {
           org: 'CECACHE',
           role: 'Spécialiste en saisie de données',
-          period: 'Janv. — Mars 2021',
+          period: 'Janv. – Mars 2021',
           location: 'Haïti',
           bullets: [
             'Saisie de grands volumes de données papier dans Excel avec une grande précision.',
@@ -498,23 +537,23 @@ export const content = {
       items: [
         {
           school: 'UNITECH | Banque de la République d’Haïti',
-          degree: 'DESS — Administration de bases de données',
+          degree: 'DESS en administration de bases de données',
           detail: 'Modélisation, entreposage & administration de données',
-          period: '2024 — 2025',
+          period: '2024 – Présent',
           status: 'En cours',
         },
         {
           school: 'Université de Technologie d’Haïti',
           degree: 'Licence en informatique',
-          detail: 'Major de promotion — sorti·e premier de sa classe',
-          period: '2016 — 2020',
+          detail: 'Major de promotion, sorti premier de sa classe',
+          period: '2016 – 2020',
           highlight: true,
         },
         {
           school: 'Caribbean English School',
           degree: 'Apprentissage d’une langue seconde',
           detail: 'Anglais',
-          period: '2021 — 2022',
+          period: '2021 – 2022',
         },
       ],
     },
@@ -539,22 +578,44 @@ export const content = {
     work: {
       label: 'Projets sélectionnés',
       heading: 'Projets récents',
-      intro: 'Une sélection entre création web, analytique et risque. Cliquez sur un projet pour en voir plus.',
+      intro: 'Une sélection de travaux en analytique et en risque. Cliquez sur un projet pour en voir plus.',
       soon: 'En cours',
       visitLabel: 'Voir le site',
       viewLabel: 'Voir le projet',
+      withLabel: 'Avec',
       closeLabel: 'Fermer',
       soonGallery: 'Captures bientôt disponibles.',
       screenshot: 'capture',
+      highlights: 'Points clés',
+      stackLabel: 'Technologies',
       groups: { web: 'Web', data: 'Data & Analytique' },
       items: [
+        {
+          category: 'data',
+          year: '2026',
+          tag: 'Risque géospatial',
+          title: 'Spatial ESG : paludisme et risque de crédit agricole',
+          desc: 'Étudie si la prévalence du paludisme et la faible productivité agricole se recoupent au Cameroun, et pose le paludisme comme un risque de crédit pour les banques de développement.',
+          points: [
+            'Croise la prévalence palustre (MAP) et la santé de la végétation (NDVI MODIS) au Cameroun, cellule par cellule.',
+            'Note chaque cellule avec un indice de risque ESG composite (0 à 1) et un poids du paludisme modifiable.',
+            'Mesure la part de territoire à risque élevé ou critique, pour qu’un prêteur dimensionne son exposition.',
+          ],
+          coauthor: 'Ismael Louis',
+          credit:
+            'Projet réalisé en binôme avec Ismael Louis dans le cadre du DESS (juillet 2026). L’application, l’indice de risque et la carte présentés ici sont ma contribution.',
+          stack: ['R', 'Shiny', 'Leaflet'],
+          url: 'https://dawensky.shinyapps.io/spatial-esg-cameroun/',
+          images: [{ src: '/projects/spatial-esg-1.jpg', webp: '/projects/spatial-esg-1.webp', width: 1200, height: 840 }],
+          ready: true,
+        },
         {
           category: 'web',
           hidden: true,
           year: '2026',
           tag: 'Application web',
-          title: 'Herecheck — Gestion universitaire',
-          desc: 'Une plateforme de gestion académique et de présences pour une université haïtienne — suivi des présences et du taux d’assiduité des étudiants, et gestion des étudiants, professeurs, cours, notes et rapports.',
+          title: 'Herecheck : Gestion universitaire',
+          desc: 'Une plateforme de gestion académique et de présences pour une université haïtienne : suivi des présences et du taux d’assiduité des étudiants, et gestion des étudiants, professeurs, cours, notes et rapports.',
           images: [{ src: '/projects/herecheck-1.jpg', webp: '/projects/herecheck-1.webp', width: 1200, height: 676 }],
           ready: true,
         },
@@ -563,8 +624,8 @@ export const content = {
           hidden: true,
           year: '2026',
           tag: 'E-commerce',
-          title: 'AlphaOmega — Boutique premium',
-          desc: 'Une boutique e-commerce audacieuse pour un collectif de mode premium — catalogue, fiches produits et commande directe via WhatsApp, avec un design moderne orienté conversion.',
+          title: 'AlphaOmega : Boutique premium',
+          desc: 'Une boutique e-commerce audacieuse pour un collectif de mode premium : catalogue, fiches produits et commande directe via WhatsApp, avec un design moderne orienté conversion.',
           url: 'https://alphaomegashopllc.com/',
           images: [
             { src: '/projects/alphaomega-1.jpg', webp: '/projects/alphaomega-1.webp', width: 1100, height: 688 },
@@ -582,9 +643,9 @@ export const content = {
     banner: {
       kicker: 'Création de site web',
       heading: 'Besoin d’un site qui transforme vos visiteurs en clients ?',
-      text: 'Ce site en est la preuve — construisons le vôtre.',
+      text: 'Ce site en est la preuve. Construisons le vôtre.',
       cta: 'Lancer mon site',
-      emailSubject: 'Projet de site web — via votre portfolio',
+      emailSubject: 'Projet de site web, via votre portfolio',
     },
 
     footerCta: {

@@ -2,7 +2,9 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { MapPin } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext.jsx'
+import { profile } from '../i18n/content.js'
 import Reveal from './Reveal.jsx'
+import Logo from './Logo.jsx'
 
 export default function Experience() {
   const { t } = useLang()
@@ -49,7 +51,19 @@ export default function Experience() {
                       </span>
                     </div>
                     <h3 className="mt-3 font-display text-2xl text-ink sm:text-3xl">{job.role}</h3>
-                    <p className="mt-1 text-base font-medium text-ink">{job.org}</p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <Logo
+                        logo={profile.orgLogos[job.org]}
+                        className={profile.orgLogos[job.org]?.wordmark ? 'h-4' : 'h-6'}
+                      />
+                      <p
+                        className={`text-base font-medium text-ink ${
+                          profile.orgLogos[job.org]?.wordmark ? 'sr-only' : ''
+                        }`}
+                      >
+                        {job.org}
+                      </p>
+                    </div>
                   </div>
 
                   <ul className="space-y-2.5 md:pt-1">

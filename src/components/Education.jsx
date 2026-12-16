@@ -20,13 +20,13 @@ export default function Education() {
                 <div className="flex items-center justify-between">
                   <GraduationCap size={22} className="text-ink" />
                   {edu.status && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-[0.75rem] font-medium text-paper">
                       <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-spark" />
                       {edu.status}
                     </span>
                   )}
                   {edu.highlight && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.7rem] font-medium text-ink">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.75rem] font-medium text-ink">
                       <Star size={11} className="fill-ink" />
                       {t.education.honor}
                     </span>

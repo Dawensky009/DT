@@ -9,7 +9,10 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    /* Pas de scroll-padding ici : chaque <section> porte déjà `scroll-mt-24`.
+       Les deux se cumulaient et faisaient atterrir les ancres 176px sous le
+       haut de l'écran (112px de vide sous la nav sur mobile). */
+    scroll-padding-top: 0;
   }
 
   body {
@@ -50,7 +53,7 @@
   }
 
   .eyebrow {
-    @apply text-[0.7rem] font-medium uppercase tracking-label text-muted;
+    @apply text-[0.75rem] font-medium uppercase tracking-label text-muted;
   }
 
   /* Pill buttons */

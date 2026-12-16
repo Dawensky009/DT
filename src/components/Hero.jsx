@@ -31,7 +31,7 @@ function StatCounter({ value, suffix, label }) {
 export default function Hero() {
   const { t } = useLang()
   const heroRef = useRef(null)
-  const year = new Date().getFullYear()
+  const year = __BUILD_YEAR__
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -100,27 +100,54 @@ export default function Hero() {
             initial="hidden"
             animate="show"
             custom={1}
-            className="font-display text-[27vw] font-medium leading-[0.85] tracking-tight sm:text-[20vw] lg:text-[15rem] xl:text-[17rem]"
+            className="font-display text-[14vw] font-medium leading-none tracking-tight sm:text-[15vw] lg:text-[min(8vw,7.4rem,16vh)]"
           >
-            {t.hero.hello}
-            {/* Le h1 visible ne dit que "Hello" : on lui rattache l'identité
-                réelle pour les moteurs et les lecteurs d'écran, sans toucher
-                à la mise en page (sr-only est retiré du flux). */}
-            <span className="sr-only"> — {t.seo.h1}</span>
+            {profile.name.split(' ').map((part, i, parts) => (
+              <span key={part} className="block">
+                {part}
+                {i < parts.length - 1 ? ' ' : ''}
+              </span>
+            ))}
+            {/* Le h1 visible porte le nom : on y rattache le rôle pour les
+                moteurs et lecteurs d'écran, sans toucher à la mise en page. */}
+            <span className="sr-only">, {t.seo.jobTitle}</span>
           </motion.h1>
           <motion.p
             variants={rise}
             initial="hidden"
             animate="show"
             custom={2}
+            className="mt-10 max-w-xl text-pretty font-display text-2xl leading-snug text-ink sm:mt-12 sm:text-3xl lg:mt-6 lg:max-w-[calc(52vw-4.5rem)] xl:max-w-xl"
+          >
+            {t.hero.promise}
+          </motion.p>
+          <motion.p
+            variants={rise}
+            initial="hidden"
+            animate="show"
+            custom={3}
             className="mt-4 text-base text-muted sm:text-lg"
           >
             {t.hero.subtitle}
           </motion.p>
+          <motion.div
+            variants={rise}
+            initial="hidden"
+            animate="show"
+            custom={4}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <a href="#work" className="btn-dark">
+              {t.hero.workCta}
+            </a>
+            <a href="#contact" className="btn-outline">
+              {t.hero.contactCta}
+            </a>
+          </motion.div>
         </div>
 
         {/* Mobile portrait — full color, in flow */}
-        <motion.div variants={rise} initial="hidden" animate="show" custom={3} className="mt-10 overflow-hidden rounded-2xl lg:hidden">
+        <motion.div variants={rise} initial="hidden" animate="show" custom={5} className="mt-10 overflow-hidden rounded-2xl lg:hidden">
           <picture className="contents">
             <source srcSet={profile.photoWebp} type="image/webp" />
             <img

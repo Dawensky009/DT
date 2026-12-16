@@ -32,6 +32,10 @@ verify-*.jpeg
 
 # local agent / editor config (not part of the website)
 .claude/
+.impeccable/
+
+# raw personal source images (optimized copies live in public/)
+Images/
 
 # design skills used to build the site (third-party tooling, not product code)
 skills/

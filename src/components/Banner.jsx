@@ -26,7 +26,7 @@ export default function Banner() {
 
           <div className="relative flex flex-col items-start gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-[0.7rem] font-semibold uppercase tracking-label text-white/50">
+              <p className="text-[0.75rem] font-semibold uppercase tracking-label text-white/50">
                 {t.banner.kicker}
               </p>
               <h2 className="mt-5 max-w-xl text-4xl leading-[1.1] text-paper sm:text-5xl">

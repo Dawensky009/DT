@@ -29,7 +29,7 @@ export default function Certifications() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="link"
-                      aria-label={`${t.certifications.viewLabel} — ${cert.name}`}
+                      aria-label={`${t.certifications.viewLabel}. ${cert.name}`}
                       className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 hover:border-ink hover:bg-ink hover:text-paper group-hover:border-ink"
                     >
                       <ArrowUpRight size={16} />

@@ -23,4 +23,11 @@ function langRoutesDev() {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), langRoutesDev()],
+  // L'année du build est injectée en constante, identique dans le HTML
+  // pré-rendu et dans le bundle client : les composants n'appellent plus
+  // new Date() au rendu, donc pas d'écart d'hydratation au passage du 1er
+  // janvier (l'année affichée est celle du build, jusqu'au prochain build).
+  define: {
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
 })

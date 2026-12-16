@@ -15,6 +15,10 @@ npm run preview  # serve the built dist/ locally (port 4173)
 `node scripts/prerender.mjs`. Running `vite build` on its own leaves an unusable `dist/`:
 no per-language pages, no sitemap, no robots.txt.
 
+`__BUILD_YEAR__` is injected by `vite.config.js` via `define`. Components must read it instead of
+calling `new Date().getFullYear()` during render: the prerendered HTML and the client bundle then
+carry the same year, so the footer/hero year cannot cause a hydration mismatch after New Year.
+
 There is no test suite, linter, or formatter in this project. Verification is visual: run the dev
 server and check the result in a browser (the Playwright MCP tools are pre-allowed in
 `.claude/settings.json` for navigating, resizing, and screenshotting). Always check both EN and FR,
@@ -106,8 +110,8 @@ in [index.html](index.html) and mapped to both `font-display` and `font-sans`.
 [Cursor.jsx](src/components/Cursor.jsx) replaces the native cursor on fine-pointer devices with a
 dot + lagging ring. Interactive elements are detected by selector, but two opt-in attributes exist:
 `data-cursor="link"` makes a non-`<a>`/`<button>` element grow the ring, and `data-cursor="hide"`
-hides the cursor visuals entirely (used over photos and the project modal backdrop). Add
-`data-cursor="link"` to any new custom clickable.
+hides the cursor visuals entirely (kept for the hidden Services photo; the project modal keeps the
+cursor visible). Add `data-cursor="link"` to any new custom clickable.
 
 ### Motion and accessibility
 
@@ -138,6 +142,12 @@ restructure what is already there — never invent roles, dates, numbers, or cre
 ## Notes
 
 `.claude/`, `skills/`, and `Ressources/` are gitignored local tooling, not product code.
+
+**CV format.** Dawensky's CV will use the one-page A4 template recorded in
+`Ressources/cv-format/` (local, gitignored): `README.md` for the spec, `template.html` +
+`template.css` for the layout, `render.ps1` to export the PDF with Chrome, and the source
+PDF under `reference/`. Fill it from `src/i18n/content.js` (the `fr` branch) — the copy must
+stay factual. See that folder before rebuilding or restyling the CV.
 
 [README.md](README.md) was rewritten alongside the prerendering work and now matches the code.
 Keep it that way if you touch the stack, the build pipeline or the folder structure.

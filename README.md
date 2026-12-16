@@ -61,8 +61,8 @@ src/
 │  └─ jsonld.js            # schema.org Person / ProfilePage, dérivé de content.js
 ├─ hooks/useCountUp.js
 └─ components/             # Nav, Hero, About, Expertise, Experience, Education,
-                           # Certifications, Work, Banner, Footer + Cursor,
-                           # ScrollProgress, Reveal, ProjectModal, BrandLogos
+                           # Certifications, Work, Footer + Cursor, ScrollProgress,
+                           # Reveal, ProjectModal, Logo (Banner et Services masqués)
 public/                    # logo, portrait, CV, captures projets, icônes, og-image
 scripts/prerender.mjs      # génère dist/en, dist/fr, dist/index.html, sitemap, robots
 ```
